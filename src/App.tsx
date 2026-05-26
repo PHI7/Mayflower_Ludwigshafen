@@ -230,10 +230,23 @@ const Scene: React.FC<SceneProps> = ({ hasInteracted }) => {
   );
 };
 
+const detectWebGL = (): boolean => {
+  try {
+    const canvas = document.createElement('canvas');
+    return !!(
+      window.WebGLRenderingContext &&
+      (canvas.getContext('webgl2') || canvas.getContext('webgl'))
+    );
+  } catch {
+    return false;
+  }
+};
+
 export default function App() {
   const [rotated, setRotated] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [webGLAvailable] = useState<boolean>(() => detectWebGL());
 
   const toggleFullscreen = () => {
     if (!document.fullscreenElement) {
@@ -259,6 +272,55 @@ export default function App() {
     setRotated(true);
     setHasInteracted(true);
   };
+
+  if (!webGLAvailable) {
+    return (
+      <div className="fixed inset-0 w-full h-full bg-[#0F0F0F] text-[#E5E5E5] flex flex-col items-center justify-center px-6 font-sans select-none">
+        <div
+          className="absolute inset-0 opacity-[0.03] pointer-events-none"
+          style={{ backgroundImage: 'radial-gradient(#ffffff 1px, transparent 1px)', backgroundSize: '60px 60px' }}
+        />
+        <div className="relative z-10 max-w-xl w-full text-center flex flex-col items-center">
+          <img
+            src="/favicon.png"
+            alt="Cardinal Contor"
+            className="w-20 h-20 md:w-24 md:h-24 mb-8 opacity-90"
+          />
+          <span className="text-[10px] md:text-[11px] tracking-[0.4em] uppercase opacity-60 mb-2 font-medium">
+            Cardinal Contor
+          </span>
+          <h1 className="text-3xl md:text-5xl font-bold tracking-tighter text-[#c70035] mb-6">
+            Summer Greetings
+          </h1>
+          <div className="h-[1px] w-10 bg-white/20 mb-8" />
+          <p className="text-sm md:text-base font-light leading-relaxed text-white/70 mb-8">
+            This greeting card is rendered in 3D and needs WebGL with hardware
+            acceleration. Your browser currently can&rsquo;t create a WebGL context.
+          </p>
+          <div className="text-left text-[11px] md:text-xs tracking-wide text-white/60 leading-relaxed border border-white/10 rounded-sm p-5 md:p-6 bg-white/[0.02]">
+            <p className="uppercase tracking-[0.3em] text-white/40 text-[10px] mb-3">
+              To view the card
+            </p>
+            <ol className="list-decimal list-inside space-y-1.5">
+              <li>
+                Open <span className="text-white/80">chrome://settings/system</span>
+              </li>
+              <li>
+                Enable <span className="text-white/80">&ldquo;Use hardware acceleration when available&rdquo;</span>
+              </li>
+              <li>Relaunch Chrome and reload this page</li>
+            </ol>
+            <p className="mt-4 text-white/40">
+              Or open this page in Safari, Firefox, or on a mobile device.
+            </p>
+          </div>
+          <p className="mt-10 text-[9px] md:text-[10px] tracking-[0.3em] uppercase opacity-30">
+            Rhine-Neckar 2026 &middot; A Tribute to Tom&aacute;s Saraceno
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="fixed inset-0 w-full h-full bg-[#0F0F0F] text-[#E5E5E5] flex flex-col overflow-hidden font-sans select-none touch-none">
