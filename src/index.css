@@ -1,0 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Jost", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Jost", serif; /* Using Jost for both as per the Futura-only guide */
+}
+
+@layer base {
+  body {
+    @apply bg-[#0F0F0F] text-[#E5E5E5] font-sans antialiased font-light;
+  }
+}
+
+@layer utilities {
+  .vertical-text {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+  
+  .glass-panel {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+  
+  .futura-bold {
+    @apply font-bold tracking-tight;
+  }
+}
